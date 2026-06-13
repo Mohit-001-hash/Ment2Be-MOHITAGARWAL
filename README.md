@@ -473,7 +473,8 @@ GET    /api/tasks/mentee/:id       # Get mentee's tasks
   name: String (required),
   email: String (required, unique),
   password: String (required, hashed),
-  role: String (enum: ['student', 'mentor']),
+  // FIX: Appended configuration options to automatically cast inputs to lowercase before checking the enum array constraints
+  role: { type: String, enum: ['student', 'mentor'], lowercase: true },
   profilePicture: String (Cloudinary URL),
   isVerified: Boolean (default: false),
   karmaPoints: Number (default: 0),
